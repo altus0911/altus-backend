@@ -1,3 +1,4 @@
+
 import express from "express";
 import axios from "axios";
 import cors from "cors";
@@ -7,7 +8,7 @@ app.use(cors());
 
 const API_KEY = "fc6a8b25abf3ccb0e1cb787e41704bdb";
 
-// ✈️ vuelos
+// ✈️ VUELOS
 app.get("/flights", async (req, res) => {
   const { code } = req.query;
 
@@ -17,12 +18,12 @@ app.get("/flights", async (req, res) => {
     );
 
     res.json(response.data);
-  } catch {
-    res.status(500).json({ error: "error" });
+  } catch (err) {
+    res.status(500).json({ error: "Error vuelos" });
   }
 });
 
-// 🗺️ radar
+// 🗺️ RADAR
 app.get("/radar", async (req, res) => {
   try {
     const response = await axios.get(
@@ -30,9 +31,14 @@ app.get("/radar", async (req, res) => {
     );
 
     res.json(response.data);
-  } catch {
-    res.status(500).json({ error: "error" });
+  } catch (err) {
+    res.status(500).json({ error: "Error radar" });
   }
 });
 
-app.listen(3000, () => console.log("OK"));
+// 🔥 ESTO ES LO QUE FALTABA (MUY IMPORTANTE)
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log("Servidor funcionando en puerto " + PORT);
+});
+
